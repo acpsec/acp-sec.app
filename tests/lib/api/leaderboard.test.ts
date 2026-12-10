@@ -1,8 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { fetchApi } from "@/lib/api/client";
-import { fetchLeaderboard, leaderboardAuth } from "@/lib/api/leaderboard";
-import { ApiError } from "@/lib/api/errors";
+import { fetchLeaderboard } from "@/lib/api/leaderboard";
 import type { LeaderboardResponse } from "@/lib/api/types";
 
 vi.mock("@/lib/api/client", () => ({ fetchApi: vi.fn() }));
@@ -28,23 +27,9 @@ describe("fetchLeaderboard", () => {
   });
 });
 
-describe("leaderboardAuth", () => {
-  it("POSTs {password} to /api/leaderboard/auth", async () => {
-    fetchApiMock.mockResolvedValue({ ok: true });
-    await expect(leaderboardAuth("s3cret")).resolves.toEqual({ ok: true });
-    expect(fetchApiMock).toHaveBeenCalledWith("/api/leaderboard/auth", {
-      method: "POST",
-      body: JSON.stringify({ password: "s3cret" }),
-    });
-  });
-
-  it("propagates a 401 ApiError for a wrong password", async () => {
-    fetchApiMock.mockRejectedValue(
-      new ApiError(401, { ok: false, error: "Incorrect password" }),
-    );
-    await expect(leaderboardAuth("nope")).rejects.toMatchObject({
-      status: 401,
-      body: { error: "Incorrect password" },
-    });
+describe("leaderboard login (removed)", () => {
+  it("no longer exposes a login call — the backend endpoint is gone", async () => {
+    const mod = await import("@/lib/api/leaderboard");
+    expect("leaderboardAuth" in mod).toBe(false);
   });
 });

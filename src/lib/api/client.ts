@@ -20,7 +20,7 @@ function isJsonResponse(resp: Response): boolean {
  * Generic typed fetcher for the acpsec_api backend.
  *
  * - Prefixes `path` with API_BASE_URL.
- * - Sends `credentials: "include"` always (lb_session cookie flow).
+ * - Sends `credentials: "include"` always (score_session cookie flow).
  * - Sets `Content-Type: application/json` when a body is present.
  * - Adds `X-Scanner-Token` only for /api/scanner/* and /api/onchain/* (when the
  *   token is configured).

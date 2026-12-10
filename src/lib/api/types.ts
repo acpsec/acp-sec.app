@@ -177,12 +177,6 @@ export type ScoreManualResponse = { ok: true; data: ScoreData };
 /** DELETE /api/score. */
 export type ScoreDeleteResponse = { ok: true };
 
-// ── Leaderboard auth (3.5c) ────────────────────────────────────────────────
-
-export type LeaderboardAuthRequest = { password: string };
-/** 200 body. `token: "open"` when no password is configured. A wrong password
- *  is a 401 → surfaces as ApiError, not this type. Sets the lb_session cookie. */
-export type LeaderboardAuthResponse = { ok: true; token?: string };
 
 // ── Scanner (3.5c) ─────────────────────────────────────────────────────────
 
