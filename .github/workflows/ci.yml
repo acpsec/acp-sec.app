@@ -1,0 +1,48 @@
+name: CI
+
+# Type-check, lint, test and build on every pull request and every push to main.
+# Needs no secrets: the build falls back to the default API URL.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # same major as the Vercel project
+          cache: npm
+
+      - name: Install (lockfile)
+        run: npm ci
+
+      # next typegen writes the route types tsc checks, as a local `next build` would.
+      - name: Type-check
+        run: npx next typegen && npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm run test:run
+
+      - name: Build
+        run: npm run build
