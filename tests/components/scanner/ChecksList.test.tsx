@@ -4,19 +4,21 @@ import { describe, expect, it } from "vitest";
 import { ChecksList } from "@/components/scanner/ChecksList";
 import type { ScanControl } from "@/lib/api/types";
 
+const AUTH_CONTROL: ScanControl = {
+  ctrl: "AUTH-01",
+  name: "Agent identity declared",
+  dimension: "AUTH",
+  dimension_name: "Authentication",
+  max: 2,
+  score: 2,
+  severity: "HIGH",
+  status: "pass",
+  finding: "Identity present",
+  recommendations: ["Keep it up", "Rotate keys", "Extra", "Dropped"],
+};
+
 const CONTROLS: ScanControl[] = [
-  {
-    ctrl: "AUTH-01",
-    name: "Agent identity declared",
-    dimension: "AUTH",
-    dimension_name: "Authentication",
-    max: 2,
-    score: 2,
-    severity: "HIGH",
-    status: "pass",
-    finding: "Identity present",
-    recommendations: ["Keep it up", "Rotate keys", "Extra", "Dropped"],
-  },
+  AUTH_CONTROL,
   {
     ctrl: "INJ-01",
     name: "Prompt injection defense",
@@ -69,7 +71,7 @@ describe("ChecksList", () => {
   });
 
   it("does not render an 'inferred' badge — the field is noise, status is the signal", () => {
-    const ctrlWithInferred: ScanControl = { ...CONTROLS[0], inferred: true };
+    const ctrlWithInferred: ScanControl = { ...AUTH_CONTROL, inferred: true };
     render(<ChecksList controls={[ctrlWithInferred]} />);
     expect(screen.queryByText("inferred")).not.toBeInTheDocument();
   });
