@@ -167,6 +167,7 @@ describe("DimensionBreakdown", () => {
     await user.click(screen.getByRole("button", { name: /Dimension Breakdown/ }));
     const bars = screen.getAllByRole("progressbar");
     const issuerBar = bars[0]; // issuer_authority is first in ORDER
+    if (!issuerBar) throw new Error("expected an issuer_authority progressbar");
     // null is "we didn't measure this" — must use muted color, not danger (real 0)
     expect(issuerBar.firstElementChild).not.toHaveClass("bg-danger");
     expect(issuerBar.firstElementChild).toHaveClass("bg-fg-subtle");

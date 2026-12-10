@@ -123,7 +123,7 @@ describe("useScanFlow", () => {
     });
 
     // react-query passes a 2nd context arg to the mutationFn — assert the payload only.
-    expect(scanMock.mock.calls[0][0]).toEqual({
+    expect(scanMock.mock.calls[0]?.[0]).toEqual({
       url: "https://aixbt.tech",
       agent_name: "aixbt",
       username: "aixbt_agent",
@@ -151,7 +151,7 @@ describe("useScanFlow", () => {
       await result.current.runScan();
     });
 
-    expect(onchainMock.mock.calls[0][0]).toBe(
+    expect(onchainMock.mock.calls[0]?.[0]).toBe(
       "0x1111111111111111111111111111111111111111",
     );
     const data = useScannerStore.getState().scanResult?.data as Record<
@@ -206,7 +206,7 @@ describe("useScanFlow", () => {
     act(() => result.current.openInDashboard());
 
     await waitFor(() => expect(createScoreMock).toHaveBeenCalled());
-    expect(createScoreMock.mock.calls[0][0]).toEqual(SCAN.data);
+    expect(createScoreMock.mock.calls[0]?.[0]).toEqual(SCAN.data);
     expect(localStorage.getItem("acpsec_last_scan")).toContain("aixbt");
     expect(window.location.href).toBe("/");
     Object.defineProperty(window, "location", { writable: true, value: orig });

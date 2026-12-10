@@ -3,6 +3,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createScore, createScoreManual, deleteScore } from "@/lib/api/score";
+import type { ScoreData } from "@/lib/api/types";
 import {
   useCreateScore,
   useCreateScoreManual,
@@ -17,6 +18,15 @@ vi.mock("@/lib/api/score", () => ({
 const createScoreMock = vi.mocked(createScore);
 const createScoreManualMock = vi.mocked(createScoreManual);
 const deleteScoreMock = vi.mocked(deleteScore);
+
+// A complete ScoreData body: the mutation hooks pass it through untouched.
+const SCORE: ScoreData = {
+  agent_name: "X",
+  band: "HARDENED",
+  verdict: "ok",
+  final_score: 80,
+  controls: [],
+};
 
 function setup() {
   const client = new QueryClient({
@@ -35,7 +45,7 @@ beforeEach(() => vi.clearAllMocks());
 
 describe("useCreateScore", () => {
   it("mutates then invalidates ['score']", async () => {
-    createScoreMock.mockResolvedValue({ ok: true, data: {} });
+    createScoreMock.mockResolvedValue({ ok: true, data: SCORE });
     const { wrapper, invalidateSpy } = setup();
     const { result } = renderHook(() => useCreateScore(), { wrapper });
 
@@ -50,7 +60,7 @@ describe("useCreateScore", () => {
 
 describe("useCreateScoreManual", () => {
   it("mutates then invalidates ['score']", async () => {
-    createScoreManualMock.mockResolvedValue({ ok: true, data: {} });
+    createScoreManualMock.mockResolvedValue({ ok: true, data: SCORE });
     const { wrapper, invalidateSpy } = setup();
     const { result } = renderHook(() => useCreateScoreManual(), { wrapper });
 
